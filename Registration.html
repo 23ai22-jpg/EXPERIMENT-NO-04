@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Registration - Validation</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f8f9fa;
+            padding: 20px;
+        }
+        .container {
+            max-width: 500px;
+            margin: 0 auto;
+            background: #ffffff;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        input[type="text"], input[type="password"], input[type="email"], textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ced4da;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+        .error {
+            color: red;
+            font-size: 0.9em;
+            margin-top: 3px;
+            display: block;
+        }
+        button {
+            background-color: #007bff;
+            color: white;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+    </style>
+    <script>
+        function validateForm() {
+            // Get form values
+            const firstName = document.getElementById('firstName').value.trim();
+            const lastName = document.getElementById('lastName').value.trim();
+            const password = document.getElementById('password').value;
+            const email = document.getElementById('email').value.trim();
+            const mobile = document.getElementById('mobile').value.trim();
+            const address = document.getElementById('address').value.trim();
+
+            let isValid = true;
+
+            // Helper function to show/hide error messages
+            function setError(id, message) {
+                const element = document.getElementById(id + 'Error');
+                if (element) {
+                    element.textContent = message;
+                }
+            }
+
+            // 1. First Name Validation
+            // Requirements: Alphabets only, length >= 6
+            const namePattern = /^[A-Za-z]+$/;
+            if (firstName === "") {
+                setError('firstName', 'First Name cannot be empty.');
+                isValid = false;
+            } else if (!namePattern.test(firstName)) {
+                setError('firstName', 'First Name must contain only alphabets.');
+                isValid = false;
+            } else if (firstName.length < 6) {
+                setError('firstName', 'First Name must be at least 6 characters long.');
+                isValid = false;
+            } else {
+                setError('firstName', '');
+            }
+
+            // 2. Last Name Validation
+            // Requirement: Should not be Empty
+            if (lastName === "") {
+                setError('lastName', 'Last Name cannot be empty.');
+                isValid = false;
+            } else {
+                setError('lastName', '');
+            }
+
+            // 3. Password Validation
+            // Requirement: Length >= 6 characters
+            if (password.length < 6) {
+                setError('password', 'Password must be at least 6 characters long.');
+                isValid = false;
+            } else {
+                setError('password', '');
+            }
+
+            // 4. E-mail ID Validation
+            // Requirement: Standard pattern name@domain.com
+            // Standard email regex (more robust)
+            const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/; 
+            if (email === "") {
+                setError('email', 'Email ID cannot be empty.');
+                isValid = false;
+            } else if (!emailPattern.test(email)) {
+                setError('email', 'Invalid E-mail format (e.g., name@domain.com).');
+                isValid = false;
+            } else {
+                setError('email', '');
+            }
+
+            // 5. Mobile Number Validation
+            // Requirement: 10 digits only
+            const mobilePattern = /^\d{10}$/; // Exactly 10 digits
+            if (mobile === "") {
+                setError('mobile', 'Mobile Number cannot be empty.');
+                isValid = false;
+            } else if (!mobilePattern.test(mobile)) {
+                setError('mobile', 'Mobile Number must contain exactly 10 digits.');
+                isValid = false;
+            } else {
+                setError('mobile', '');
+            }
+
+            // 6. Address Validation
+            // Requirement: Should not be Empty
+            if (address === "") {
+                setError('address', 'Address cannot be empty.');
+                isValid = false;
+            } else {
+                setError('address', '');
+            }
+
+            // If isValid is true, the form will submit. Otherwise, it is blocked.
+            if (isValid) {
+                alert('Registration Successful! (Form will submit now)');
+                // In a real application, you would remove the return false; to allow submission
+                // return true; 
+            }
+            return false; // Prevent form from submitting if validation fails
+        }
+    </script>
+</head>
+<body>
+
+<div class="container">
+    <h2>User Registration</h2>
+    
+    <form name="regForm" onsubmit="return validateForm()">
+
+        <div class="form-group">
+            <label for="firstName">First Name:</label>
+            <input type="text" id="firstName" name="firstName" placeholder="Enter First Name">
+            <span class="error" id="firstNameError"></span>
+        </div>
+
+        <div class="form-group">
+            <label for="lastName">Last Name:</label>
+            <input type="text" id="lastName" name="lastName" placeholder="Enter Last Name">
+            <span class="error" id="lastNameError"></span>
+        </div>
+
+        <div class="form-group">
+            <label for="password">Password:</label>
+            <input type="password" id="password" name="password" placeholder="Min 6 characters">
+            <span class="error" id="passwordError"></span>
+        </div>
+
+        <div class="form-group">
+            <label for="email">E-mail ID:</label>
+            <input type="email" id="email" name="email" placeholder="name@domain.com">
+            <span class="error" id="emailError"></span>
+        </div>
+
+        <div class="form-group">
+            <label for="mobile">Mobile Number:</label>
+            <input type="text" id="mobile" name="mobile" maxlength="10" placeholder="10 digits only">
+            <span class="error" id="mobileError"></span>
+        </div>
+
+        <div class="form-group">
+            <label for="address">Address:</label>
+            <textarea id="address" name="address" rows="3" placeholder="Enter Full Address"></textarea>
+            <span class="error" id="addressError"></span>
+        </div>
+
+        <button type="submit">Register</button>
+    </form>
+</div>
+
+</body>
+</html>
